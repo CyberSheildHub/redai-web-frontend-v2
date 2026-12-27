@@ -1,0 +1,104 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+body {
+  background: black;
+  color: #00ffcc;
+  font-family: "Courier New", monospace;
+  text-align: center;
+}
+
+.brain-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.brain-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.scanner-container {
+  max-width: 600px;
+  margin: auto;
+}
+
+.scanner-input {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.scanner-input input {
+  padding: 10px;
+  width: 300px;
+  border: 2px solid #00ffcc;
+  background: black;
+  color: #00ffcc;
+}
+
+.scanner-input button {
+  padding: 10px 20px;
+  border: none;
+  background: #00ffcc;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.terminal-box {
+  background: #0d0d0d;
+  border: 1px solid #00ffcc;
+  padding: 15px;
+  height: 300px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.terminal-line {
+  color: #00ffcc;
+  text-shadow: 0px 0px 5px #00ffcc;
+}
+

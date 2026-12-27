@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==== RedAI theme tweaks ==== */
+:root {
+  --bg-0: #07090c;           /* page bg */
+  --panel: rgba(18,22,28,0.7);
+  --border: rgba(255,255,255,0.06);
+  --text: #e6f2ff;
+  --muted: #96a0af;
+
+  --cyan: #00e5ff;           /* primary glow */
+  --magenta: #ff3ea5;        /* accent glow */
+  --green: #43ffb3;          /* status ok */
+}
+
+/* starry gradient background */
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -20%, rgba(255,62,165,.12), transparent 50%),
+    radial-gradient(900px 400px at -10% 10%, rgba(0,229,255,.12), transparent 55%),
+    linear-gradient(180deg, #06080b 0%, #0b0f14 100%);
+  color: var(--text);
+  font-family: monospace;
+}
+
+/* glass panel + glow helpers */
+.ra-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+}
+.ra-glow-cyan  { box-shadow: 0 0 0 1px rgba(0,229,255,.25), 0 0 30px rgba(0,229,255,.12); }
+.ra-glow-mag   { box-shadow: 0 0 0 1px rgba(255,62,165,.25), 0 0 30px rgba(255,62,165,.12); }
+.ra-sep        { border-top: 1px solid var(--border); }
+
+/* status dot */
+.ra-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  display: inline-block;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+}
+
+/* keep your helpers */
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+.animate-fadeIn { animation: fadeIn 1.5s ease-in-out; }
+html, body { background-repeat: no-repeat; background-size: cover; background-attachment: fixed; }
+img { max-width: 100%; height: auto; }
+:root { --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom); }
+body { padding-top: var(--safe-top); padding-bottom: var(--safe-bottom); }
+.bg-no-repeat { background-repeat: no-repeat !important; }
+.chatpin {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 100000 !important;
+}
+
+/* ✅ Safe for Tailwind v4 */
+@layer components {
+  .ra-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;            /* gap-2 */
+    padding: 0.5rem 1rem;   /* py-2 px-4 */
+    border-radius: 0.75rem; /* rounded-xl */
+    font-weight: 500;       /* font-medium */
+    background: linear-gradient(180deg, #0f141b, #0b0f14);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .ra-btn:hover {
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12);
+  }
+}
+
+/* Cards */
+.ra-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease;
+}
+.hover-ra-glow:hover {
+  box-shadow: 0 0 0 1px rgba(0,229,255,.25), 0 0 30px rgba(0,229,255,.12);
+  transform: translateY(-1px);
+  border-color: rgba(0,229,255,.35);
+}
+

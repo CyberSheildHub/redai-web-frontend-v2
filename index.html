@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- Mobile & Viewport Configuration -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+
+    <!-- PWA & Mobile App Support -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#10b981" />
+
+    <!-- ✅ UPDATED: Enhanced CSP with Google OAuth + Leaflet Map Support -->
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://apis.google.com https://unpkg.com;
+      style-src 'self' 'unsafe-inline' https://accounts.google.com https://unpkg.com;
+      img-src 'self' data: https: blob:;
+      font-src 'self' data: https://fonts.gstatic.com;
+      connect-src 'self' https://web.redai.cybersheildhub.org https://accounts.google.com https://www.googleapis.com https://nominatim.openstreetmap.org https://tile.openstreetmap.org wss://web.redai.cybersheildhub.org;
+      frame-src 'self' https://accounts.google.com https://www.google.com;
+      media-src 'self' blob: data:;
+    ">
+
+    <!-- Prevent Aggressive Caching (helps with OAuth updates) -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <!-- Performance: Preconnect to Critical Services -->
+    <link rel="preconnect" href="https://accounts.google.com" crossorigin />
+    <link rel="preconnect" href="https://apis.google.com" crossorigin />
+    <link rel="dns-prefetch" href="https://accounts.google.com" />
+    <link rel="dns-prefetch" href="https://apis.google.com" />
+    <link rel="dns-prefetch" href="https://web.redai.cybersheildhub.org" />
+
+    <!-- SEO / Branding -->
+    <title>RedAI 🧠 - Cybersecurity Copilot | CyberShield Hub</title>
+    <meta name="description" content="RedAI - Your AI-powered cybersecurity assistant. Expert guidance for red teams, SOC analysts, and security professionals." />
+    <meta name="keywords" content="cybersecurity, AI assistant, RedAI, CyberShield Hub, penetration testing, threat intelligence, security copilot" />
+    <meta name="author" content="CyberShield Hub" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/redai-logo.png" />
+    <link rel="apple-touch-icon" href="/redai-logo.png" />
+    <link rel="shortcut icon" href="/redai-logo.png" />
+
+    <!-- Social / Open Graph -->
+    <meta property="og:title" content="RedAI 🧠 - Cybersecurity Copilot" />
+    <meta property="og:description" content="AI-powered cybersecurity assistant for threat intelligence, malware analysis, and security research." />
+    <meta property="og:image" content="https://web.redai.cybersheildhub.org/og-banner.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://web.redai.cybersheildhub.org" />
+    <meta property="og:site_name" content="RedAI - CyberShield Hub" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RedAI 🧠 - Cybersecurity Copilot" />
+    <meta name="twitter:description" content="AI-powered cybersecurity assistant by CyberShield Hub" />
+    <meta name="twitter:image" content="https://web.redai.cybersheildhub.org/og-banner.png" />
+    <meta name="twitter:site" content="@CyberShieldHub" />
+
+    <!-- Manifest for PWA -->
+    <link rel="manifest" href="/manifest.json" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

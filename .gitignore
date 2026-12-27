@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+*.log
+*.bak*
+patch_*.py
+fix_*.py
+src/tsc
+src/redai-web-frontend@0.0.0

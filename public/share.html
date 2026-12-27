@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RedAI • Safe Locate</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial;background:#0b0f14;color:#e6f2ff;margin:0;padding:24px}
+    .panel{background:rgba(18,22,28,.7);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px;max-width:720px;margin:0 auto}
+    .muted{color:#96a0af}
+    code{background:#0f141b;border:1px solid rgba(255,255,255,.06);padding:2px 6px;border-radius:8px}
+    button{padding:.6rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#0f141b,#0b0f14);color:#e6f2ff;cursor:pointer}
+    .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .ok{color:#43ffb3}.warn{color:#ffd166}.err{color:#ff3ea5}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{border-bottom:1px solid rgba(255,255,255,.06);padding:8px 6px;font-size:.92rem}
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2>📍 Safe Locate</h2>
+    <div id="status" class="muted">Preparing…</div>
+
+    <div class="row" style="margin-top:12px">
+      <button id="startBtn">Start</button>
+      <button id="stopBtn">Stop</button>
+    </div>
+
+    <h3 style="margin-top:16px">Latest locations</h3>
+    <table>
+      <thead><tr><th>Time</th><th>Latitude</th><th>Longitude</th><th>Accuracy (m)</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="4" class="muted">No pings yet…</td></tr></tbody>
+    </table>
+
+    <p class="muted" style="margin-top:12px">
+      Tip: This page must be opened over <b>HTTPS</b> to access GPS. Keep this page open while sharing.
+    </p>
+  </div>
+
+  <script>
+    const API = (path) => `${location.origin}${path}`;
+    const token = new URLSearchParams(location.search).get('token') || '';
+    const statusEl = document.getElementById('status');
+    const rowsEl = document.getElementById('rows');
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+
+    let watchId = null;
+
+    const setStatus = (html) => { statusEl.innerHTML = html; };
+
+    async function ping(lat, lon, accuracy){
+      try{
+        const r = await fetch(API('/api/location/ping'), {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ token, lat, lon, accuracy })
+        });
+        const j = await r.json();
+        if(!r.ok){ throw new Error(j.error || 'Ping failed'); }
+      }catch(e){
+        setStatus(`<span class="err">❌ ${e.message}</span>`);
+      }
+    }
+
+    function addRow(p){
+      if (rowsEl.children.length === 1 && rowsEl.firstElementChild.children.length === 1) {
+        rowsEl.innerHTML = '';
+      }
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        `<td>${new Date().toLocaleTimeString()}</td>
+         <td>${p.coords.latitude.toFixed(6)}</td>
+         <td>${p.coords.longitude.toFixed(6)}</td>
+         <td>${Math.round(p.coords.accuracy)}</td>`;
+      rowsEl.prepend(tr);
+      ping(p.coords.latitude, p.coords.longitude, p.coords.accuracy);
+    }
+
+    function start(){
+      if(!token){ setStatus('<span class="err">Missing token in URL.</span>'); return; }
+      if(!('geolocation' in navigator)){
+        setStatus('<span class="err">Geolocation not supported by this browser.</span>'); return;
+      }
+      if(watchId !== null) return; // already running
+      setStatus('<span class="ok">📡 Sharing location…</span>');
+      watchId = navigator.geolocation.watchPosition(
+        addRow,
+        (err)=> setStatus(`<span class="err">❌ ${err.message}</span>`),
+        { enableHighAccuracy:true, maximumAge:5000, timeout:20000 }
+      );
+    }
+
+    function stop(){
+      if(watchId !== null){ navigator.geolocation.clearWatch(watchId); watchId = null; }
+      setStatus('<span class="warn">⏸️ Paused.</span>');
+    }
+
+    startBtn.onclick = start;
+    stopBtn.onclick = stop;
+    start(); // auto-start to trigger the permission prompt
+
+    // Session status check
+    setInterval(async ()=>{
+      if(!token) return;
+      try{
+        const r = await fetch(API(`/api/location/poll?token=${encodeURIComponent(token)}`));
+        const j = await r.json();
+        if(j.status === 'expired'){ stop(); setStatus('<span class="warn">⏹️ Session expired.</span>'); }
+        if(j.status === 'stopped'){ stop(); setStatus('<span class="warn">⏹️ Session stopped by owner.</span>'); }
+      }catch(_){}
+    }, 15000);
+  </script>
+</body>
+</html>
+
